@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
-import { MongoClient } from 'mongodb';
-import { EJSON } from 'bson';
+import { BSON, MongoClient } from 'mongodb';
+
+const { EJSON } = BSON;
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
