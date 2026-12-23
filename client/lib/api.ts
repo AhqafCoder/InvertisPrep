@@ -1428,7 +1428,10 @@ export const backupApi = {
 
   // Download a gzipped EJSON snapshot of the whole DB
   downloadExport: async (): Promise<{ blob: Blob; filename: string }> => {
-    const res = await apiClient.get('/admin/backup/export', { responseType: 'blob' });
+    const res = await apiClient.get('/admin/backup/export', {
+      responseType: 'blob',
+      timeout: 5 * 60 * 1000,
+    });
     let filename = 'invertisprep-backup.json.gz';
     const header = res.headers['content-disposition'] as string | undefined;
     if (header) {
