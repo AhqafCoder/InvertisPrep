@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { FooterGift } from './Winter';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, type SyntheticEvent } from 'react';
 import WtfBuildsMark from '@/components/brand/WtfBuildsMark';
@@ -151,7 +152,7 @@ export default function Footer() {
             INVERTIS
           </h1>
           <h1 className="text-[20vw] sm:text-[18vw] lg:text-[15vw] font-black tracking-tighter bg-clip-text text-transparent bg-gradient-to-b from-white/90 to-white/20 hover:scale-[1.02] transition-transform duration-700">
-            PREP<span className="text-white/20">.</span>
+            PREP<FooterGift />
           </h1>
         </div>
       </div>

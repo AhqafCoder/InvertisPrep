@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import AnnouncementBanner from '@/components/layout/AnnouncementBanner';
 import Footer from '@/components/layout/Footer';
 import WrappedBanner from '@/components/layout/WrappedBanner';
+import { SeasonProvider } from './Winter';
 
 /**
  * Renders the public site chrome (announcement banner + Navbar + Footer +
@@ -16,7 +17,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const isAdmin = pathname.startsWith('/admin');
 
   return (
-    <>
+    <SeasonProvider>
       {!isAdmin && (
         <>
           <AnnouncementBanner />
@@ -30,6 +31,6 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           <WrappedBanner />
         </>
       )}
-    </>
+    </SeasonProvider>
   );
 }

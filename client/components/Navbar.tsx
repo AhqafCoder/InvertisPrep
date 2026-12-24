@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import { SnowToggle } from './layout/Winter';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
@@ -446,19 +447,22 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex shrink-0 items-center" aria-label="InvertisPrep home">
-  <span
-    className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-xl sm:text-2xl tracking-tighter text-transparent"
-    style={{
-      fontFamily: 'Inter, sans-serif',
-      fontWeight: 900,
-      WebkitTextStroke: '0.6px currentColor',
-      paintOrder: 'stroke fill',
-    }}
-  >
-    INVERTISPREP&nbsp;
-  </span>
-</Link>
+        <div className="flex shrink-0 items-center">
+          <Link href="/" className="flex shrink-0 items-center" aria-label="InvertisPrep home">
+            <span
+              className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-xl sm:text-2xl tracking-tighter text-transparent"
+              style={{
+                fontFamily: 'Inter, sans-serif',
+                fontWeight: 900,
+                WebkitTextStroke: '0.6px currentColor',
+                paintOrder: 'stroke fill',
+              }}
+            >
+              INVERTISPREP&nbsp;
+            </span>
+          </Link>
+          <SnowToggle />
+        </div>
 
         {/* ---------- Desktop nav ---------- */}
         <div className="hidden lg:flex lg:flex-1 lg:items-center lg:justify-center">
