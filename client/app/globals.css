@@ -122,6 +122,9 @@
   body {
     @apply bg-background text-foreground;
   }
+  body:has(.wrapped-banner) {
+    --wrapped-offset: calc(4rem + env(safe-area-inset-bottom));
+  }
 }
 
 /* Resume Builder: scoped so the document-like resume never affects other pages. */

@@ -215,7 +215,7 @@ export function PolicyLayout({
       {showBackToTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 p-3 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          className="fixed bottom-6 right-6 z-50 mb-[var(--wrapped-offset,0px)] p-3 bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
           aria-label="Back to top"
         >
           <ChevronUp className="h-5 w-5" />
@@ -223,7 +223,7 @@ export function PolicyLayout({
       )}
 
       {/* Mobile Table of Contents */}
-      <div className="lg:hidden fixed bottom-4 right-4 z-40">
+      <div className="lg:hidden fixed bottom-4 right-4 z-40 mb-[var(--wrapped-offset,0px)]">
         <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden min-w-[280px]">
           <div className="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
             <h3 className="text-sm font-semibold text-gray-900">Contents</h3>
