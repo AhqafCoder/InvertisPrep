@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { CampusSurprise } from './Winter';
+import styles from './Winter.module.css';
 import { BookOpen, FileText, ArrowRight, FileCheck2, Brain } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -16,11 +18,9 @@ export default function Hero() {
 
   return (
     <div
-      className="relative isolate overflow-hidden min-h-screen flex items-center"
+      className={`relative isolate overflow-hidden min-h-screen flex items-center px-4 pt-16 pb-4 ${styles.campus}`}
       style={{
         marginTop: '-40px',
-        paddingTop: '2rem',
-        padding: '4rem 1rem 1rem 1rem',
         backgroundImage: `url('/img1.jpg')`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
@@ -34,14 +34,17 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           <div className="lg:col-span-6 text-center lg:text-left pt-10 sm:pt-0">
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
-              <span className={`block transition-all duration-1000 ease-out transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-                Your Gateway to
-              </span>
-              <span className={`block transition-all duration-1000 ease-out delay-200 transform text-white/95 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-                Academic Excellence.
-              </span>
-            </h1>
+            <div className="relative">
+              <CampusSurprise />
+              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.1]">
+                <span className={`block transition-all duration-1000 ease-out transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+                  Your Gateway to
+                </span>
+                <span className={`block transition-all duration-1000 ease-out delay-200 transform text-white/95 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+                  Academic Excellence.
+                </span>
+              </h1>
+            </div>
 
             {/* Brighter text for the paragraph to dramatically improve readability */}
             <p className={`mt-6 md:mt-8 text-base md:text-lg leading-relaxed text-zinc-100 transition-all duration-1000 ease-out delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'} max-w-lg mx-auto lg:mx-0 font-medium drop-shadow-md`}>
