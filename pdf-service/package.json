@@ -20,10 +20,15 @@
     "type": "git",
     "url": "git+https://github.com/WTFBuilds/InvertisPrep.git"
   },
-  "license": "MIT", "private": true,
+  "license": "MIT",
+  "private": true,
   "dependencies": {
     "axios": "^1.13.2",
-    "bullmq": "^5.56.0",
+<<<<<<< Updated upstream
+    "bullmq": "^6.9.1",
+=======
+    "bullmq": "^6.9.0",
+>>>>>>> Stashed changes
     "cloudinary": "^2.8.0",
     "compression": "^1.8.1",
     "cookie-parser": "^1.4.7",
@@ -34,11 +39,17 @@
     "helmet": "^8.1.0",
     "ioredis": "^5.7.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.20.0",
+    "mongoose": "^9.13.6",
     "morgan": "^1.10.1",
     "multer": "^2.0.2",
     "pdf-lib": "^1.17.1",
     "redis": "^4.6.0",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
+<<<<<<< Updated upstream
+=======
+  },
+  "allowScripts": {
+    "msgpackr-extract@3.0.7": true
+>>>>>>> Stashed changes
   }
 }

@@ -13,6 +13,7 @@ import type {
   PYQFilterQuery,
   PaperRequest,
   CreatePaperRequestDTO,
+  PaperRequestStatusCounts,
   PaperExistsResponse,
   APIResponse,
   UserResponse,
@@ -75,6 +76,7 @@ import type {
   CareerApplicationListParams,
   CareerApplicationStats,
   CareerApplicationStatusSummary,
+  CareerApplicationSelf,
   CareerApplicationUpdate,
 } from '@/types';
 
@@ -87,18 +89,24 @@ const PDF_SERVICE_URL = '/pdfapi';
 
 // Create axios instance for main API
 // withCredentials: the refresh cookie is set by the backend on a different
-// origin (Vercel → Render), so the browser must be allowed to store/send it
+// origin (Vercel → Render), so the browser must be allowed to store/send it.
+// timeout: without it a momentarily hung backend request froze gated pages
+// indefinitely — fail fast (the UI shows its own error states) instead.
 const apiClient: AxiosInstance = axios.create({
   baseURL: API_URL,
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
   },
   withCredentials: true,
 });
 
-// Create axios instance for PDF service
+// Create axios instance for PDF service. The watermark/render pipeline is
+// legitimately slower than plain JSON endpoints (large papers on a small
+// EC2 box), so this gets a generous ceiling instead of the JSON timeout.
 const pdfServiceClient: AxiosInstance = axios.create({
   baseURL: PDF_SERVICE_URL,
+  timeout: 60000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -704,9 +712,16 @@ export const adminMailApi = {
 };
 
 export const leaderboardApi = {
-  getRankings: async (type: 'all_time' | 'weekly', department?: string): Promise<APIResponse<any>> => {
-    const params: Record<string, string> = { type };
+  getRankings: async (
+    type: 'all_time' | 'weekly' | 'contributors',
+    department?: string,
+    search?: string,
+    page = 1,
+    limit = 50
+  ): Promise<APIResponse<any>> => {
+    const params: Record<string, string> = { type, page: String(page), limit: String(limit) };
     if (department) params.department = department;
+    if (search && search.trim()) params.search = search.trim();
     const { data } = await apiClient.get<APIResponse<any>>('/leaderboard', { params });
     return data;
   },
@@ -788,8 +803,14 @@ export const paperRequestApi = {
     return data;
   },
 
-  list: async (params?: { status?: string; search?: string }): Promise<APIResponse<PaperRequest[]>> => {
-    const { data } = await apiClient.get<APIResponse<PaperRequest[]>>('/paper-requests', { params });
+  // Real per-status totals across all requests (server-computed) come back as
+  // statusCounts, so the admin header stays accurate even while filtered.
+  list: async (
+    params?: { status?: string; search?: string }
+  ): Promise<APIResponse<PaperRequest[]> & { statusCounts?: PaperRequestStatusCounts }> => {
+    const { data } = await apiClient.get<
+      APIResponse<PaperRequest[]> & { statusCounts?: PaperRequestStatusCounts }
+    >('/paper-requests', { params });
     return data;
   },
 
@@ -1407,7 +1428,10 @@ export const backupApi = {
 
   // Download a gzipped EJSON snapshot of the whole DB
   downloadExport: async (): Promise<{ blob: Blob; filename: string }> => {
-    const res = await apiClient.get('/admin/backup/export', { responseType: 'blob' });
+    const res = await apiClient.get('/admin/backup/export', {
+      responseType: 'blob',
+      timeout: 5 * 60 * 1000,
+    });
     let filename = 'invertisprep-backup.json.gz';
     const header = res.headers['content-disposition'] as string | undefined;
     if (header) {
@@ -1581,11 +1605,11 @@ export const careerApi = {
     return data;
   },
 
-  // The signed-in user's own submissions (newest first) — drives the
-  // application-status chip in the navbar dropdown.
-  getMine: async (): Promise<APIResponse<CareerApplicationStatusSummary[]>> => {
+  // The signed-in user's own submissions (newest first, full self-view shape)
+  // — drives the navbar status chip and the /careers/my-application page.
+  getMine: async (): Promise<APIResponse<CareerApplicationSelf[]>> => {
     // skipAuthRedirect: navbar chip poll — failures must not force-logout.
-    const { data } = await apiClient.get<APIResponse<CareerApplicationStatusSummary[]>>('/careers/applications/me', {
+    const { data } = await apiClient.get<APIResponse<CareerApplicationSelf[]>>('/careers/applications/me', {
       skipAuthRedirect: true,
     } as any);
     return data;

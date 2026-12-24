@@ -4,11 +4,11 @@ import { usePathname } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import AnnouncementBanner from '@/components/layout/AnnouncementBanner';
 import Footer from '@/components/layout/Footer';
-import InstagramFab from '@/components/layout/InstagramFab';
+import WrappedBanner from '@/components/layout/WrappedBanner';
 
 /**
  * Renders the public site chrome (announcement banner + Navbar + Footer +
- * floating Instagram button) only outside /admin routes. Admin pages provide
+ * Wrapped banner) only outside /admin routes. Admin pages provide
  * their own chrome via the shadcn sidebar layout.
  */
 export default function SiteShell({ children }: { children: React.ReactNode }) {
@@ -27,7 +27,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       {!isAdmin && (
         <>
           <Footer />
-          <InstagramFab />
+          <WrappedBanner />
         </>
       )}
     </>

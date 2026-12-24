@@ -47,6 +47,7 @@ import {
   X,
   Linkedin,
   Instagram,
+  Github,
   Share2,
   HandCoins,
   Heart,
@@ -54,32 +55,20 @@ import {
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { supportApi, careerApi } from '@/lib/api';
-import type { CareerApplicationStatus, CareerApplicationStatusSummary } from '@/types';
+import {
+  CAREER_STATUS_STYLES,
+  CAREER_STATUS_LABELS,
+} from '@/lib/career-status';
+import type { CareerApplicationStatusSummary } from '@/types';
 import { buildLoginHref } from '@/lib/canonical';
 
 // ============================================================
-// Status chip styling for the user's career application entry in the dropdown
-const CAREER_STATUS_STYLES: Record<CareerApplicationStatus, string> = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  under_review: 'bg-blue-100 text-blue-800',
-  shortlisted: 'bg-purple-100 text-purple-800',
-  rejected: 'bg-red-100 text-red-700',
-  hired: 'bg-emerald-100 text-emerald-800',
-};
-
-const CAREER_STATUS_LABELS: Record<CareerApplicationStatus, string> = {
-  pending: 'Pending',
-  under_review: 'Under review',
-  shortlisted: 'Shortlisted',
-  rejected: 'Not selected',
-  hired: 'Hired',
-};
-
-// Social links — update these two URLs to your real profiles
+// Social links — update these URLs to your real profiles
 // ============================================================
 const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/company/invertisprep',
   instagram: 'https://www.instagram.com/invertisprep.in',
+  github: 'https://github.com/WTFBuilds/InvertisPrep',
 };
 
 // ============================================================
@@ -107,6 +96,7 @@ function NewBadge() {
 const SOCIAL_HOVER_STYLES = {
   linkedin: 'hover:bg-[#0A66C2]/10 hover:text-[#0A66C2] focus-visible:ring-[#0A66C2]/40',
   instagram: 'hover:bg-gradient-to-br hover:from-[#f9ce34]/15 hover:via-[#ee2a7b]/15 hover:to-[#6228d7]/15 hover:text-[#ee2a7b] focus-visible:ring-[#ee2a7b]/40',
+  github: 'hover:bg-slate-900/10 hover:text-slate-900 focus-visible:ring-slate-900/40',
 } as const;
 
 function SocialIconLink({
@@ -492,6 +482,9 @@ export default function Navbar() {
             <SocialIconLink href={SOCIAL_LINKS.linkedin} label="InvertisPrep on LinkedIn" platform="linkedin">
               <Linkedin className="h-4 w-4" />
             </SocialIconLink>
+            <SocialIconLink href={SOCIAL_LINKS.github} label="InvertisPrep on GitHub" platform="github">
+              <Github className="h-4 w-4" />
+            </SocialIconLink>
             <SocialIconLink href={SOCIAL_LINKS.instagram} label="InvertisPrep on Instagram" platform="instagram">
               <Instagram className="h-4 w-4" />
             </SocialIconLink>
@@ -604,7 +597,7 @@ export default function Navbar() {
                   </DropdownMenuItem>
                   {careerApplication && (
                     <DropdownMenuItem asChild>
-                      <Link href="/careers" className="w-full cursor-pointer">
+                      <Link href="/careers/my-application" className="w-full cursor-pointer">
                         <Briefcase className="mr-2 h-4 w-4 text-slate-500" />
                         <span className="flex-1">Career application</span>
                         <span
@@ -868,7 +861,7 @@ function MobileMenu({
 
             {careerApplication && (
               <Link
-                href="/careers"
+                href="/careers/my-application"
                 onClick={onNavigate}
                 className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-zinc-100 hover:text-zinc-900 group"
               >
@@ -912,6 +905,9 @@ function MobileMenu({
         <div className="mt-2 flex items-center gap-1 border-t border-slate-100 px-3 pt-3">
           <SocialIconLink href={SOCIAL_LINKS.linkedin} label="InvertisPrep on LinkedIn" platform="linkedin">
             <Linkedin className="h-4 w-4" />
+          </SocialIconLink>
+          <SocialIconLink href={SOCIAL_LINKS.github} label="InvertisPrep on GitHub" platform="github">
+            <Github className="h-4 w-4" />
           </SocialIconLink>
           <SocialIconLink href={SOCIAL_LINKS.instagram} label="InvertisPrep on Instagram" platform="instagram">
             <Instagram className="h-4 w-4" />
