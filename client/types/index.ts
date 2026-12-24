@@ -343,6 +343,7 @@ export interface APIResponse<T = unknown> {
   count?: number;
   error?: string;
   total?: number;
+  allTotal?: number;
   totalPages?: number;
 }
 

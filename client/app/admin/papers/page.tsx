@@ -36,6 +36,7 @@ export default function PapersPage() {
   const [filteredPapers, setFilteredPapers] = useState<PYQPaper[]>([]);
   const [loading, setLoading] = useState(true);
   const [total, setTotal] = useState(0);
+  const [allTotal, setAllTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(20);
   const [query, setQuery] = useState('');
@@ -65,7 +66,8 @@ export default function PapersPage() {
       const res = await pyqApi.getAll(params);
       setPapers(res.data || []);
       setFilteredPapers(res.data || []);
-      setTotal(typeof (res as any).total === 'number' ? (res as any).total : (res.count ?? (res.data?.length || 0)));
+      setTotal(typeof res.total === 'number' ? res.total : (res.count ?? (res.data?.length || 0)));
+      setAllTotal(typeof res.allTotal === 'number' ? res.allTotal : res.total ?? 0);
     } catch (err: unknown) {
       toast.error('Failed to load papers');
     } finally {
@@ -285,7 +287,7 @@ export default function PapersPage() {
 
         <div className="mb-4 text-sm text-muted-foreground flex items-center justify-between">
           <div>
-            Total Papers: {total}{' '}
+            Active matching papers: {total} <span className="mx-1 text-slate-300">·</span> All stored uploads (including inactive): {allTotal}{' '}
             {(query || verificationFilter !== 'all') && `(${filteredPapers.length} shown)`}
           </div>
           <div className="flex items-center gap-2">
