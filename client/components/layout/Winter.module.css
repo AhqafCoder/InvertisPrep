@@ -1,0 +1,63 @@
+.snow,
+.campus:has(.peek)::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background:
+    radial-gradient(circle at 29px 24px, #e0f2ff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 112px 92px, #accbfa 1px, transparent 2px),
+    radial-gradient(circle at 134px 173px, white 2px, transparent 3px);
+  background-size: 233px 214px;
+  opacity: 0.65;
+  animation: drift 12s linear infinite;
+}
+
+/* Leave space for Nova's speech bubble above the heading on short hero layouts. */
+@media (width >= 40rem) {
+  .campus:has(.glint) { padding-top: 9rem; }
+}
+
+.campus:has(.peek)::after {
+  position: absolute;
+  z-index: 1;
+  background-size: 146px 214px;
+  animation-duration: 4s;
+}
+
+.peek {
+  position: relative;
+  flex-shrink: 0;
+  animation: peek 400ms ease-out;
+}
+
+.peek > span {
+  top: -0.6rem;
+  width: 1.8rem;
+  height: 1.25rem;
+}
+
+.glint {
+  animation: glint 2.5s ease-in-out 2;
+}
+
+@keyframes drift {
+  to { background-position: 0 214px; }
+}
+
+@keyframes peek {
+  from { opacity: 0; transform: translateY(1rem) rotate(-20deg); }
+}
+
+@keyframes glint {
+  50% { transform: rotate(30deg); filter: drop-shadow(0 0 6px white); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow, .campus:has(.peek)::after, .peek, .glint { animation: none; }
+}
+
+@media print {
+  .snow { display: none; }
+}

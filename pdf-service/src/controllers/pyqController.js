@@ -222,8 +222,9 @@ export const getAllPYQs = async (req, res) => {
       }
     }
 
-    const [total, papers] = await Promise.all([
+    const [total, allTotal, papers] = await Promise.all([
       PDFDocument.countDocuments(filter),
+      PDFDocument.countDocuments({}),
       PDFDocument.find(filter)
         .populate('departmentId', 'name displayName')
         .populate('branchId', 'name')
@@ -236,8 +237,7 @@ export const getAllPYQs = async (req, res) => {
         .lean(),
     ]);
 
-
-    res.json({ success: true, count: papers.length, total, page: pageNum, pageSize, data: papers });
+    res.json({ success: true, count: papers.length, total, allTotal, page: pageNum, pageSize, data: papers });
   } catch (error) {
     console.error('Get all PYQs error:', error);
     res.status(500).json({ success: false, message: 'Server error' });
